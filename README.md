@@ -1,24 +1,84 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Simple Notes App
+
+A minimal notes application demonstrating:
+- Next.js 16 App Router with React Server Components
+- TiDB Cloud Serverless (MySQL-compatible database)
+- Kysely type-safe SQL query builder
+- shadcn/ui components with Tailwind CSS
+- Full-stack CRUD operations
+
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set Up Database
+
+Create a `.env.local` file in the root directory with your TiDB Cloud connection string:
+
+```bash
+DATABASE_URL=mysql://[user]:[password]@[host]/[database]
+```
+
+### 3. Run Database Migrations
+
+Run the migration script to create the notes table:
+
+```bash
+npm run migrate
+```
+
+This will execute all SQL files in the `migrations/` directory and create the `notes` table in your TiDB Cloud database.
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the notes app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Add Notes**: Create new text notes with a simple form
+- **View Notes**: All notes are displayed in reverse chronological order
+- **Delete Notes**: Remove individual notes with a single click
+- **Real-time Updates**: UI updates instantly after add/delete operations
+- **Error Handling**: Graceful error messages for database connectivity issues
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/notes/          # API routes for CRUD operations
+│   │   ├── route.ts        # GET (list) and POST (create)
+│   │   └── [id]/route.ts   # DELETE by ID
+│   ├── layout.tsx          # Root layout with fonts
+│   ├── page.tsx            # Main notes app UI
+│   └── globals.css         # Global styles with Tailwind
+├── components/ui/          # shadcn/ui components
+│   ├── button.tsx
+│   ├── card.tsx
+│   └── input.tsx
+└── lib/
+    ├── db/                 # Database layer
+    │   ├── db.ts           # Kysely instance
+    │   ├── index.ts        # Exports
+    │   └── schema.d.ts     # TypeScript types for DB tables
+    └── utils.ts            # Utility functions
+
+migrations/                 # SQL migration files
+└── 001_create_notes_table.sql
+
+scripts/
+└── migrate.ts             # Migration runner script
+```
 
 ## Database Configuration
 
